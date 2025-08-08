@@ -49,19 +49,21 @@
       { config, lib, pkgs, ... }:
       {
         # Read the changelog before changing this value
-        home.stateVersion = "24.05";
+        home = {
+          stateVersion = "24.05";
 
-        # insert home-manager config
-        home.packages = with pkgs; [
-          comma
-          claude-code
-	  git
-        ];
+          # insert home-manager config
+          packages = with pkgs; [
+            comma
+            claude-code
+            git
+          ];
 
-        home.activation = {
-          copyFont = lib.hm.dag.entryAfter ["writeBoundary"] ''
-            $DRY_RUN_CMD install $VERBOSE_ARG -D "${pkgs.fira-code}/share/fonts/truetype/FiraCode-VF.ttf" ${config.home.homeDirectory}/.termux/font.ttf
-          '';
+          activation = {
+            copyFont = lib.hm.dag.entryAfter ["writeBoundary"] ''
+              $DRY_RUN_CMD install $VERBOSE_ARG -D "${pkgs.fira-code}/share/fonts/truetype/FiraCode-VF.ttf" ${config.home.homeDirectory}/.termux/font.ttf
+            '';
+          };
         };
       };
   };
