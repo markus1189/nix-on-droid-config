@@ -40,6 +40,9 @@
   # Set your time zone
   time.timeZone = "Europe/Berlin";
 
+  # Set default shell
+  user.shell = "${pkgs.zsh}/bin/zsh";
+
   # Configure home-manager
   home-manager = {
     backupFileExtension = "hm-bak";
@@ -57,6 +60,8 @@
             comma
             claude-code
             git
+            openssh
+            starship
           ];
 
           activation = {
@@ -64,6 +69,33 @@
               $DRY_RUN_CMD install $VERBOSE_ARG -D "${pkgs.fira-code}/share/fonts/truetype/FiraCode-VF.ttf" ${config.home.homeDirectory}/.termux/font.ttf
             '';
           };
+        };
+
+        programs.zsh = {
+          enable = true;
+          enableCompletion = true;
+          autosuggestion.enable = true;
+          syntaxHighlighting.enable = true;
+          
+          history = {
+            save = 100000;
+            size = 100000;
+            path = "${config.home.homeDirectory}/.zsh_history";
+            ignoreDups = true;
+            ignoreSpace = true;
+            extended = true;
+          };
+          
+          shellAliases = {
+            ll = "ls -l";
+            la = "ls -la";
+            ".." = "cd ..";
+          };
+        };
+
+        programs.starship = {
+          enable = true;
+          enableZshIntegration = true;
         };
       };
   };
