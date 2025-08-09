@@ -62,6 +62,7 @@
             git
             openssh
             starship
+            gh
           ];
 
           activation = {
